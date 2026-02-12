@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-image: 
+    linear-gradient(
+      rgba(2, 6, 23, 0.85),
+      rgba(2, 6, 23, 0.85)
+    ),
+    url("/Bg.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  overflow-x: hidden;
+}
+@keyframes chatFade {
+  0% { opacity: 0; transform: translateY(8px); }
+  10% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.animate-chat-1 {
+  animation: chatFade 6s infinite;
+}
+
+.animate-chat-2 {
+  animation: chatFade 6s infinite;
+  animation-delay: 1.2s;
+}
+
+.animate-chat-3 {
+  animation: chatFade 6s infinite;
+  animation-delay: 2.4s;
+}
