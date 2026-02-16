@@ -1,22 +1,18 @@
-import axios from 'axios'
-import React from 'react'
-import { useEffect } from 'react'
-import { useState } from 'react'
+import ChatBox from "../components/ChatBox";
+import ChatBoxGrp from "../components/ChatBoxGrp";
+import MyChats from "../components/MyChats";
+import { ChatState } from "../context/ChatProvider";
 
 const Chats = () => {
-    const [chats, setChats] = useState([])
-    const fetchChats = async () => {
-        const response = await axios.get('http://localhost:5000/api/chats')
-        setChats(response.data)
-    }
-    useEffect(() => {
-        fetchChats()
-    },[])
+  const { user } = ChatState();
+
   return (
     <div>
-     {chats.map((item) => (
-        <div key={item._id}>{item.chatName}</div>
-     ))}
+      <div className="flex space-between w-full">
+      {user && <MyChats />}
+      {/* {user && <ChatBox />} */}
+      {user && <ChatBoxGrp />}
+</div>
     </div>
   )
 }
