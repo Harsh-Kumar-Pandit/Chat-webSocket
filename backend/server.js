@@ -4,6 +4,7 @@ require('dotenv').config();
 const cors = require('cors')
 const connectDB = require("./config/mongodb")
 const userRoutes = require('./routes/userRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 const { notFound, errorHandler } = require('./middleware/middleware');
 const app = express();
 
@@ -19,16 +20,17 @@ app.get("/", (req, res) => {
     res.send("API is Running Successfully");
 });
 
-app.get("/api/chats", (req, res) => {
-    res.send(chats);
-});
+// app.get("/api/chats", (req, res) => {
+//     res.send(chats);
+// });
 
-app.get("/api/chats/:id", (req, res) => {
-    const singleChat = chats.find((c) => c._id === req.params.id);
-    res.send(singleChat);
-});
+// app.get("/api/chats/:id", (req, res) => {
+//     const singleChat = chats.find((c) => c._id === req.params.id);
+//     res.send(singleChat);
+// });
 
 app.use("/api/user", userRoutes)
+app.use('/api/chats', chatRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
